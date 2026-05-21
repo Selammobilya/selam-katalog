@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selam Mobilya | 2026 Premium Katalog</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+        
+        html, body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #080808;
+            color: #f5f5f5;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #AA7C11;
+            --panel-bg: #111111;
+            --border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        /* Container & Slider */
+        .catalog-container {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* Slide layout - Side by Side (Split Screen) */
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr; /* Left: Image, Right: Text Panel */
+            position: relative;
+            background-color: #0a0a0a;
+        }
+
+        /* Image Half (Left) */
+        .slide-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #151515;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image fills the container beautifully */
+            transition: transform 1.2s ease;
+            z-index: 2;
+        }
+
+        /* Elegant Luxury Placeholder Background when local image is loading/not found */
+        .image-placeholder-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1e1b15 0%, #0a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed rgba(212, 175, 55, 0.15);
+            z-index: 1;
+        }
+
+        .image-placeholder-bg i {
+            font-size: 50px;
+            color: var(--gold);
+            opacity: 0.7;
+        }
+
+        .image-placeholder-bg span {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .image-placeholder-bg code {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--gold);
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        /* Subtly scale image on active state */
+        .slide.active .slide-image-container img {
+            transform: scale(1.03);
+        }
+
+        /* Gold bar between image and text */
+        .slide-image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            z-index: 5;
+        }
+
+        /* Text Content Half (Right) */
+        .slide-text-container {
+            background-color: var(--panel-bg);
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            overflow-y: auto;
+            border-left: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Cover Page Layout - Fullscreen centered */
+        .slide.cover {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            background-image: linear-gradient(rgba(11,11,11,0.8), rgba(11,11,11,0.85)), url('kapak.jpg'); 
+        }
+
+        .cover-content {
+            padding: 50px 40px;
+            background: rgba(17, 17, 17, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .cover-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 56px;
+            color: #fff;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .cover-content h1 span {
+            color: var(--gold);
+        }
+
+        .cover-content p {
+            font-size: 15px;
+            font-weight: 300;
+            color: #dddddd;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            height: 2px;
+            width: 120px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+        }
+
+        /* Product Details Styling */
+        .product-title {
+            font-family: 'Cinzel', serif;
+            font-size: 34px;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .product-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 12px;
+        }
+
+        .product-title span {
+            display: block;
+            font-size: 12px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #cccccc;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        /* Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #e0e0e0;
+            line-height: 1.4;
+        }
+
+        .spec-item i {
+            color: var(--gold);
+            font-size: 16px;
+            margin-top: 2px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Nav Buttons */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: var(--gold);
+            color: #111;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .nav-prev { left: 40px; }
+        .nav-next { right: 40px; }
+
+        /* Dots Pagination */
+        .pagination {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            max-width: 80%;
+            overflow-x: auto;
+            padding: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.4);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Final Slide - Contact */
+        .slide.contact-slide {
+            grid-template-columns: 1fr;
+            background-size: cover;
+            background-position: center;
+            background-image: linear-gradient(rgba(11,11,11,0.95), rgba(11,11,11,0.95)), url('kapak.jpg');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 60px;
+            border-radius: 20px;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+        }
+
+        .contact-info h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            color: #b5b5b5;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        .contact-details-list {
+            list-style: none;
+        }
+
+        .contact-details-list li {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            font-size: 16px;
+            color: #eeeeee;
+        }
+
+        .contact-details-list li i {
+            font-size: 24px;
+            color: var(--gold);
+            margin-top: 4px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            justify-content: center;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1cbd55;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn-call {
+            background-color: #ffffff;
+            color: #111111;
+        }
+
+        .btn-call:hover {
+            background-color: #eeeeee;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .btn-location {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-location:hover {
+            background-color: var(--gold);
+            color: #111;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+            transform: translateY(-3px);
+        }
+
+        /* ====================================================
+           ✨ AI ASSISTANT PANEL & FLOATING BUTTON STYLES
+           ==================================================== */
+        .ai-floating-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            background: linear-gradient(135deg, var(--gold), #f3d99d);
+            color: #111;
+            border: none;
+            padding: 15px 25px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ai-floating-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .ai-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border-color);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.8);
+            z-index: 200;
+            transition: right 0.5s cubic-bezier(0.85, 0, 0.15, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-sidebar.open {
+            right: 0;
+        }
+
+        .ai-header {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-header h3 {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            font-size: 20px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-header h3 i {
+            color: var(--gold);
+        }
+
+        .ai-close-btn {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .ai-close-btn:hover {
+            color: var(--gold);
+        }
+
+        .ai-content {
+            flex-grow: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Custom AI Prompt Quick Actions */
+        .ai-quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ai-action-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 13px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-action-btn:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .ai-action-btn i {
+            color: var(--gold);
+        }
+
+        /* Chat Logs */
+        .ai-chat-log {
+            flex-grow: 1;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 320px;
+            min-height: 200px;
+        }
+
+        .ai-msg {
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 85%;
+        }
+
+        .ai-msg.user {
+            background: rgba(212, 175, 55, 0.15);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .ai-msg.assistant {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .ai-input-wrapper {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            gap: 12px;
+        }
+
+        .ai-input {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .ai-input:focus {
+            border-color: var(--gold);
+        }
+
+        .ai-send-btn {
+            background: var(--gold);
+            border: none;
+            color: #111;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .ai-send-btn:hover {
+            background: var(--gold-hover);
+        }
+
+        /* Loader Indicator */
+        .ai-loader {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--gold);
+            margin-top: 5px;
+        }
+
+        .ai-loader i {
+            animation: spin 1s linear infinite;
+        }
+
+        /* Customized Order Ready WhatsApp Generator Link */
+        .ai-whatsapp-ready {
+            background: #25D366 !important;
+            color: #fff !important;
+            text-align: center;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: transform 0.3s;
+            margin-top: 10px;
+        }
+
+        .ai-whatsapp-ready:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 950px) {
+            .ai-floating-btn {
+                bottom: 85px;
+                right: 20px;
+                padding: 10px 18px;
+                font-size: 12px;
+            }
+            .ai-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            .slide {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1.1fr 0.9fr; /* Image top, Text bottom */
+            }
+            .slide-image-container::after {
+                width: 100%;
+                height: 4px;
+                bottom: 0;
+                top: auto;
+                background: linear-gradient(to right, transparent, var(--gold), transparent);
+            }
+            .slide-text-container {
+                padding: 30px 25px;
+            }
+            .product-title {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+            .product-desc {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+            .specs-grid {
+                padding-top: 15px;
+                gap: 15px;
+            }
+            .nav-btn {
+                width: 48px;
+                height: 48px;
+                top: 30%; /* Align with the image center in mobile view */
+            }
+            .nav-prev { left: 15px; }
+            .nav-next { right: 15px; }
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating AI Designer Assistant Trigger -->
+    <button class="ai-floating-btn" id="aiBtn" onclick="toggleAISidebar()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Yapay Zekâ Asistanı
+    </button>
+
+    <!-- Side Out AI Assistant Panel -->
+    <div class="ai-sidebar" id="aiSidebar">
+        <div class="ai-header">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> İç Mimarlık Asistanı</h3>
+            <button class="ai-close-btn" onclick="toggleAISidebar()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ai-content">
+            <p style="font-size: 13px; color: #aaa; line-height: 1.5;">
+                Şu an incelediğiniz model hakkında dekorasyon fikirleri alabilir, özel sipariş tasarlayabilir veya odanıza uygunluğunu test edebilirsiniz.
+            </p>
+            
+            <div class="ai-quick-actions">
+                <button class="ai-action-btn" onclick="sendQuickPrompt('Tasarım Önerisi')">
+                    <i class="fa-solid fa-palette"></i> ✨ Bu Model İçin Renk ve Tasarım Önerisi Ver
+                </button>
+                <button class="ai-action-btn" onclick="sendQuickPrompt('Odama Uygunluk')">
+                    <i class="fa-solid fa-ruler-combined"></i> ✨ Odamın Ölçülerine Uygun mu?
+                </button>
+                <button class="ai-action-btn" onclick="sendQuickPrompt('Özel Sipariş Detaylandır')">
+                    <i class="fa-solid fa-pen-to-square"></i> ✨ Bu Modeli Nasıl Özelleştirebilirim?
+                </button>
+            </div>
+
+            <div class="ai-chat-log" id="aiChatLog">
+                <div class="ai-msg assistant">
+                    Merhaba! Ben Selam Mobilya Yapay Zekâ İç Mimarı. İncelediğiniz tasarım hakkında size nasıl yardımcı olabilirim?
+                </div>
+            </div>
+
+            <div class="ai-loader" id="aiLoader">
+                <i class="fa-solid fa-spinner"></i> Yapay zekâ yanıt hazırlıyor...
+            </div>
+
+            <!-- Pre-generated Dynamic customized order button -->
+            <a href="#" target="_blank" class="ai-whatsapp-ready" id="aiWhatsAppBtn">
+                <i class="fa-brands fa-whatsapp"></i> ✨ Özel Siparişi WhatsApp ile İlet
+            </a>
+        </div>
+        <div class="ai-input-wrapper">
+            <input type="text" class="ai-input" id="aiInput" placeholder="Bir soru sorun veya odanızı tanımlayın..." onkeydown="handleInputKey(event)">
+            <button class="ai-send-btn" onclick="submitMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="nav-btn nav-prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="nav-btn nav-next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <!-- Indicators -->
+    <div class="pagination" id="pagination"></div>
+
+    <div class="catalog-container" id="slider">
+
+        <!-- SLIDE 0: COVER -->
+        <div class="slide cover active">
+            <div class="cover-content">
+                <span class="accent-text" style="font-size: 13px; letter-spacing: 6px;">Bursa / Osmangazi</span>
+                <h1>SELAM <span>MOBİLYA</span></h1>
+                <p>2026 Premium Koleksiyonu</p>
+                <div class="divider"></div>
+                <p style="font-size: 14px; color: #bbbbbb; text-transform: none; font-weight: 300; margin: 0; line-height: 1.6;">
+                    Yüksek malzeme kalitesi og profesyonel el işçiliğini modern mimari tasarım trendleriyle birleştirerek yaşam alanlarınıza değer katıyoruz.
+                </p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 1: MUTFAKLAR (SLIDES 1 - 5)
+             ========================================== -->
+
+        <!-- SLIDE 1: Anthracite Kitchen -->
+        <div class="slide" data-product="Anthracite Velvet Mutfak Serisi" data-specs="AGT Supramat Panel, Blum Legrabox Ray Sistemi, Gömme Sensörlü Akıllı LED Profil">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                    <span>[ 1. Görsel Bekleniyor ]</span>
+                    <code>mutfak_antrasit.jpg</code>
+                </div>
+                <img src="mutfak_antrasit.jpg" alt="Anthracite Velvet Kitchen" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Anthracite Velvet
+                    <span>Mutfak Serisi (Model 1)</span>
+                </div>
+                <p class="product-desc">
+                    Modern sadeliğin gücü. Parmak izi tutmayan ipeksi mat antrasit yüzeyler, mutfağınızda kesintisiz ve akıcı bir estetik sunar. Göz alıcı geniş ada tezgahı ve yüksek kaliteli mekanizmalarıyla eşsiz bir mutfak deneyimi.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-sheet-plastic"></i>
+                        <div><strong>Gövde ve Kapaklar:</strong> AGT Supramat Panel & Yüksek Yoğunluklu 1. Kalite MDF</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                        <div><strong>Ray ve Menteşeler:</strong> Blum Legrabox Frenli & Yavaş Kapanır Çekmece Sistemi</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div><strong>Aydınlatma Teknolojisi:</strong> Gömme Sensörlü Akıllı LED Profil Hatları</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Classic Grey Kitchen -->
+        <div class="slide" data-product="Neo-Classic Grey Mutfak Serisi" data-specs="7 Kat Akrilik İpek Mat Lake Boya, E1 Kalite Nem Dirençli MDF, Samet Master Hidrolik Sessiz Frenli Menteşe">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                    <span>[ 2. Görsel Bekleniyor ]</span>
+                    <code>mutfak_klasik.jpg</code>
+                </div>
+                <img src="mutfak_klasik.jpg" alt="Neo-Classic Grey Kitchen" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Neo-Classic Grey
+                    <span>Mutfak Serisi (Model 2)</span>
+                </div>
+                <p class="product-desc">
+                    Zamanı aşan asalet. İpek mat fırınlanmış lake kapaklar, zarif CNC çıta detayları ve klasik korniş süslemeleriyle harmanlanarak evinize görkemli ve davetkar bir atmosfer kazandırır.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-paint-roller"></i>
+                        <div><strong>Yüzey İşlemi:</strong> 7 Kat Akrilik Solmaz Fırınlanmış İpek Mat Lake Boya</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-cube"></i>
+                        <div><strong>Nem Dayanımı:</strong> Su og Nem Geçirmez E1 Kalite Sağlam Gövde</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-gears"></i>
+                        <div><strong>Aksesuarlar:</strong> Samet Master Hidrolik Sessiz Frenli Menteşe Sistemi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Olive Green Kitchen -->
+        <div class="slide" data-product="Olive & Oak Harmony Mutfak Serisi" data-specs="Doğal Meşe Kaplama Panel, Mat Yeşil Lake, Gizli J-Kulp Entegre Kenar Profil, Blum Tip-On Bas-Aç">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                    <span>[ 3. Görsel Bekleniyor ]</span>
+                    <code>mutfak_yesil.jpg</code>
+                </div>
+                <img src="mutfak_yesil.jpg" alt="Olive & Oak Harmony Kitchen" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Olive & Oak Harmony
+                    <span>Mutfak Serisi (Model 3)</span>
+                </div>
+                <p class="product-desc">
+                    Zeytin ağacının huzur veren yeşili ile doğal meşe kaplamanın sıcak buluşması. Doğanın dokularını modern minimalist İskandinav formlarıyla birleştiren bu model, ferahlık ve dinginliği mutfağınıza taşır.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-tree"></i>
+                        <div><strong>Kapak Kombinasyonu:</strong> Doğal Meşe Kaplama & İpek Mat Özel Yeşil Lake</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-door-closed"></i>
+                        <div><strong>Kulp Çözümü:</strong> Gizli J-Kulp Gövdeye Entegre Kesintisiz Profil</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div><strong>Açılım Teknolojisi:</strong> Blum Tip-On Mekanik Bas-Aç Dokunmatik Sistem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Rustic Oak Kitchen -->
+        <div class="slide" data-product="Rustic Oak Mutfak Serisi" data-specs="Masif Budaklı Meşe, İpek Mat Antrasit Lake, Çizilmez Siyah Kuvars Tezgah, Häfele Kiler Sistemleri">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                    <span>[ 4. Görsel Bekleniyor ]</span>
+                    <code>mutfak_rustik.jpg</code>
+                </div>
+                <img src="mutfak_rustik.jpg" alt="Rustic Oak Kitchen" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Rustic Oak
+                    <span>Mutfak Serisi (Model 4)</span>
+                </div>
+                <p class="product-desc">
+                    Endüstriyel şıklık ve kır evi sıcaklığı bir arada. Budaklı masif meşe dokusu, koyu antrasit detaylarla dengelenerek mutfağınıza güçlü ve zamansız bir karakter katar. Entegre kiler dolaplarıyla saklama alanını maksimize eder.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-tree"></i>
+                        <div><strong>Ahşap Detaylar:</strong> 1. Sınıf Budaklı Masif Meşe & Mat Akrilik Koruyucu Cila</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <div><strong>Depolama Çözümleri:</strong> Häfele Arena Kiler ve Tandem Sepet Donanımları</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-border-all"></i>
+                        <div><strong>Tezgah Tipi:</strong> Çizilmeye ve Lekelenmeye Karşı Dirençli Kuvars Esaslı Kompoze Taş</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: White & Gold Luxury Kitchen -->
+        <div class="slide" data-product="White & Gold Luxury Mutfak Serisi" data-specs="High-Gloss Akrilik Beyaz Panel, Fırçalanmış Altın Alüminyum Profil, Entegre Ankastre Çözümleri">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                    <span>[ 5. Görsel Bekleniyor ]</span>
+                    <code>mutfak_beyaz_altin.jpg</code>
+                </div>
+                <img src="mutfak_beyaz_altin.jpg" alt="White & Gold Luxury Kitchen" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    White & Gold Luxury
+                    <span>Mutfak Serisi (Model 5)</span>
+                </div>
+                <p class="product-desc">
+                    Mutfakta elit bir prestij. Yüksek parlaklığa sahip pürüzsüz beyaz yüzeylerin fırçalanmış altın rengi profillerle buluşması, mutfağınızı her an parlayan, hijyenik ve modern bir sanat eserine dönüştürür.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div><strong>Yüzey Tipi:</strong> Sararmaya Karşı UV Korumalı High-Gloss Akrilik Panel</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <div><strong>Profil Detayları:</strong> Korozyona Dayanıklı Fırçalanmış Altın Eloksallı Alüminyum</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-toolbox"></i>
+                        <div><strong>Dolap İçi Aksesuar:</strong> Blum Aventos HK-XS Amortisörlü Kalkar Kapak Sistemleri</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 2: GARDIROP & GİYİNME ODALARI (SLIDES 6 - 12)
+             ========================================== -->
+
+        <!-- SLIDE 6: Walk-In Elite Dressing Room -->
+        <div class="slide" data-product="Walk-In Elite Giyinme Odası" data-specs="18mm Kalınlaştırılmış Ahşap Lifli MDF, Calacatta Mermer Üst Tabla, Alüminyum Soğutuculu Kanallı Gizli LED">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>[ 6. Görsel Bekleniyor ]</span>
+                    <code>giyinme_odasi_elite.jpg</code>
+                </div>
+                <img src="giyinme_odasi_elite.jpg" alt="Walk-In Elite Dressing Room" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Walk-In Elite
+                    <span>Giyinme Odası (Model 6)</span>
+                </div>
+                <p class="product-desc">
+                    Giyim odanızı seçkin bir butiğe çeviren tasarım. Geniş saklama alanları, kusursuz aydınlatma yerleşimleri ve orta alandaki deri-mermer kombinasyonlu ada ünitesi ile günlük hazırlık sürecinizi bir şölene dönüştürür.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-maximize"></i>
+                        <div><strong>Taşıyıcı Gövde:</strong> 18mm Kalınlaştırılmış Ahşap Lifli Sıkıştırılmış MDF</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-gem"></i>
+                        <div><strong>Merkezi Ada Yapısı:</strong> Calacatta Mermer Üst Tabla & Bölmeli Nubuk Çekmeceler</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div><strong>LED Entegrasyonu:</strong> Alüminyum Soğutuculu Kanallı Gizli LED Aydınlatma</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: L-Shape Walk-In Wardrobe -->
+        <div class="slide" data-product="L-Shape Walk-In Giyinme Odası" data-specs="Modüler L-Tipi Askı Sistemleri, Açık Raf Bölmeleri, Entegre Boy Aynası, Häfele Aksesuarları">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>[ 7. Görsel Bekleniyor ]</span>
+                    <code>giyinme_odasi_l.jpg</code>
+                </div>
+                <img src="giyinme_odasi_l.jpg" alt="L-Shape Walk-In Wardrobe" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    L-Shape Walk-In
+                    <span>Giyinme Odası (Model 7)</span>
+                </div>
+                <p class="product-desc">
+                    Köşe alanları kusursuz değerlendiren akıllı mimari. L-tipi açık modüler yapısı sayesinde her santimetrekareyi aktif saklama alanına dönüştürür. Entegre ayna modülüyle giyinme sürecinizi hızlandırır.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-shapes"></i>
+                        <div><strong>Köşe Yerleşimi:</strong> Köşelerde Kör Nokta Bırakmayan Özel L-Bağlantı Elemanları</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-expand"></i>
+                        <div><strong>Ayna Modülü:</strong> Flotal-E Sınıfı Ekolojik Füme Boy Aynası Paneli</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-sliders"></i>
+                        <div><strong>Askı Donanımı:</strong> Häfele Çekilebilir Pantolonluk ve Pratik Kravatlık Sistemleri</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: 4-Door Glass Loft Wardrobe -->
+        <div class="slide" data-product="Glass Loft 4-Door Gardırop" data-specs="4mm Temperli Füme Cam Kapak, Siyah Eloksallı İnce Alüminyum Profil, Çekmece İçi Deri Kaplama">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-door-closed"></i>
+                    <span>[ 8. Görsel Bekleniyor ]</span>
+                    <code>dolap_camli_4.jpg</code>
+                </div>
+                <img src="dolap_camli_4.jpg" alt="Glass Loft 4-Door Wardrobe" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Glass Loft 4-Door
+                    <span>Gardırop Serisi (Model 8)</span>
+                </div>
+                <p class="product-desc">
+                    Kompakt mekanlar için üst düzey şeffaflık. 4 kapaklı füme temperli cam dolap, siyah eloksallı çerçeveleri ile şık ve estetik bir vitrin dolap havası sunarken odanıza ferah bir derinlik katar.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-border-none"></i>
+                        <div><strong>Profil Teknolojisi:</strong> 20mm Ekstra İnce Siyah Eloksallı Alüminyum Kadraj</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div><strong>Cam Güvenliği:</strong> Darbeye ve Isıya Karşı 5 Kat Dayanıklı Güvenlikli Cam</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-cubes"></i>
+                        <div><strong>Çekmeceler:</strong> Teleskobik Raylı, İçi İthal Suni Deri Kaplı Kadife Çekmece Tabanları</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: 6-Door Glass Loft Wardrobe -->
+        <div class="slide" data-product="Glass Loft 6-Door Gardırop" data-specs="6mm Füme Cam Kapaklar, Siyah Alüminyum Profil, Entegre Akıllı Askılık Asansörü, Çift Yönlü LED">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-door-closed"></i>
+                    <span>[ 9. Görsel Bekleniyor ]</span>
+                    <code>dolap_camli_6.jpg</code>
+                </div>
+                <img src="dolap_camli_6.jpg" alt="Glass Loft 6-Door Wardrobe" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Glass Loft 6-Door
+                    <span>Gardırop Serisi (Model 9)</span>
+                </div>
+                <p class="product-desc">
+                    Geniş yatak odalarının vazgeçilmez lüksü. 6 kapaklı devasa hacmi, çift yönlü gömme dikey LED kanalları ve üst segment asansörlü askı mekanizmaları ile maksimum depolamayı saraysı bir tasarımda sunar.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-arrows-up-down"></i>
+                        <div><strong>Asansör Sistemi:</strong> Ağır Yük Taşıma Kapasiteli Amortisörlü Gardırop Asansörü</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div><strong>Aydınlatma Gücü:</strong> 4000K Doğal Gün Işığı Çift Sıra Entegre LED Kanalları</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-gears"></i>
+                        <div><strong>Menteşeler:</strong> 180 Derece Açılımlı Özel Ağır Hizmet Tipi Pivot Menteşeler</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Selin Minimalist Cream Wardrobe -->
+        <div class="slide" data-product="Selin Minimalist Gardırop Serisi" data-specs="Matte Touch İpeksi Pürüzsüz MDF Paneller, Häfele Soft-Close Çekmece, Akıllı Hareket Sensörlü LED">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-door-closed"></i>
+                    <span>[ 10. Görsel Bekleniyor ]</span>
+                    <code>dolap_sade_krem.jpg</code>
+                </div>
+                <img src="dolap_sade_krem.jpg" alt="Selin Minimalist Wardrobe" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Selin Minimalist
+                    <span>Gardırop Serisi (Model 10)</span>
+                </div>
+                <p class="product-desc">
+                    Yalın formların zarafeti. Sıcak krem ve latte tonlarında hazırlanan mat yüzey, fluted cam detayı ve boydan gizli kulp profiliyle sadeliği modern tasarım anlayışıyla birleştirir.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-sheet-plastic"></i>
+                        <div><strong>Dış Yüzey:</strong> Matte Touch İpeksi Pürüzsüz & Parmak İzi Bırakmayan MDF Paneller</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-sliders"></i>
+                        <div><strong>Ray Sistemi:</strong> Häfele Soft-Close Çekmece ve Kapak Yavaş Kapanır Rayları</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div><strong>İç Aydınlatma:</strong> Dolap İçi Akıllı Hareket Sensörlü Isınmayan LED Şeritler</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Rattan Modern Hazeran Wardrobe -->
+        <div class="slide" data-product="Rattan Modern Hazeran Gardırop" data-specs="Doğal Örme Rattan Hazeran, Meşe Kaplama MDF, Samet Frenli Menteşe, İskandinav Tasarım">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-door-closed"></i>
+                    <span>[ 11. Görsel Bekleniyor ]</span>
+                    <code>dolap_hazeran.jpg</code>
+                </div>
+                <img src="dolap_hazeran.jpg" alt="Rattan Modern Hazeran Wardrobe" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Rattan Modern Hazeran
+                    <span>Gardırop Serisi (Model 11)</span>
+                </div>
+                <p class="product-desc">
+                    Zanaatın doğal sıcaklığı. El örmesi doğal rattan (hazeran) kapak panelleri, birinci sınıf doğal meşe kaplamayla bir araya gelerek yatak odanızda organik, sakinleştirici ve sofistike bir İskandinav havası yaratır.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-tree"></i>
+                        <div><strong>Malzeme Seçimi:</strong> Gerçek El Örmesi Hasır Hazeran & Doğal Dokulu Meşe Kaplama</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <div><strong>Hava Sirkülasyonu:</strong> Doğal Gözenekleri Sayesinde Kıyafetlerin Sürekli Taze Kalması</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-shield"></i>
+                        <div><strong>Koruyucu Cila:</strong> Sararmaya ve Neme Dayanıklı Su Bazlı İpek Mat Vernik Uygulaması</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Anthracite & Walnut Wardrobe -->
+        <div class="slide" data-product="Anthracite & Walnut Executive Gardırop" data-specs="Mat Antrasit Boyalı MDF, Doğal Amerikan Ceviz Kaplama, Siyah Alüminyum Entegre Kulplar">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-door-closed"></i>
+                    <span>[ 12. Görsel Bekleniyor ]</span>
+                    <code>dolap_antrasit_ahsap.jpg</code>
+                </div>
+                <img src="dolap_antrasit_ahsap.jpg" alt="Anthracite & Walnut Executive Wardrobe" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Anthracite & Walnut
+                    <span>Gardırop Serisi (Model 12)</span>
+                </div>
+                <p class="product-desc">
+                    Yönetici segmentine yakışır ağırlıkta bir duruş. Derin koyu antrasit lake yüzeylerin, asil damarlara sahip Amerikan ceviz kaplamayla kontrast oluşturduğu bu tasarım, lüks ve karizmatik bir yatak odası kurgular.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-palette"></i>
+                        <div><strong>Renk Uyum Kalitesi:</strong> Ultra Mat İtalyan Lake Antrasit & Doğal Amerikan Ceviz Dokusu</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-hand-fist"></i>
+                        <div><strong>Kulplar:</strong> Boydan Boya Entegre Siyah Statik Toz Boyalı Mukavemetli Alüminyum Kulp</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-boxes-packing"></i>
+                        <div><strong>Modüler Bölmeler:</strong> Ayarlanabilir Ağır Hizmet Raf Pimleri ve Özel Kıyafet Rafları</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 3: YAŞAM ALANI & TV ÜNİTELERİ (SLIDES 13 - 15)
+             ========================================== -->
+
+        <!-- SLIDE 13: Marble & Walnut TV Wall Unit -->
+        <div class="slide" data-product="Marble & Walnut Duvar Ünitesi" data-specs="High-Gloss Cilalı Mermer Görünümlü Ağır Panel, Doğal Amerikan Ceviz Kaplama, Gizli Akıllı Priz Grupları">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>[ 13. Görsel Bekleniyor ]</span>
+                    <code>tv_unitesi_mermer.jpg</code>
+                </div>
+                <img src="tv_unitesi_mermer.jpg" alt="Marble & Walnut TV Unit" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Marble & Walnut
+                    <span>Duvar Ünitesi (Model 13)</span>
+                </div>
+                <p class="product-desc">
+                    Salonunuzun çehresini değiştirecek sanatsal kontrast. Arka mermer panelin parlak dokusu ile Amerikan ceviz kaplamanın sıcak doğallığı, asimetrik raflar ve yumuşak ambiyans aydınlatmasıyla mükemmel dengelenmiştir.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-square"></i>
+                        <div><strong>Arka Duvar Bloğu:</strong> High-Gloss Cilalı Parlak Doğal Mermer Görünümlü Ağır Panel</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-tree"></i>
+                        <div><strong>Ahşap Bileşenler:</strong> Doğal Amerikan Ceviz Kaplama & Mat Siyah İpek Lake Boya</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <div><strong>Teknoloji Altyapısı:</strong> Entegre Akıllı Gizli Priz Grupları & Temiz Kablo Geçiş Kanalları</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Minimalist Black & Wood TV Stand -->
+        <div class="slide" data-product="Minimalist Black & Wood TV Sehpası" data-specs="Mat Siyah Fırın Boyalı Metal İskelet, Doğal Dişbudak Ahşap Gövde, Akıllı Havalandırma Izgaraları">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>[ 14. Görsel Bekleniyor ]</span>
+                    <code>tv_unitesi_siyah.jpg</code>
+                </div>
+                <img src="tv_unitesi_siyah.jpg" alt="Minimalist Black & Wood TV Stand" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Black & Wood TV Stand
+                    <span>Salon Mobilyaları (Model 14)</span>
+                </div>
+                <p class="product-desc">
+                    Daha küçük ve odaklanmış alanlar için mükemmel bir minimalizm. İnce fırınlanmış siyah metal iskelet üzerinde yükselen doğal dişbudak gövde, konsollarınızı saklarken şık havalandırma ızgaralarıyla teknolojik ömrünü korur.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-shield"></i>
+                        <div><strong>İskelet Yapısı:</strong> Çizilmeye Dayanıklı Mikronize Siyah Toz Fırın Boyalı Çelik Şasi</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-tree"></i>
+                        <div><strong>Gövde Malzemesi:</strong> Yoğun Damarlı Fırçalanmış Doğal Dişbudak (Ash Wood) Kaplama</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <div><strong>Teknolojik Konfor:</strong> Oyun Konsolları ve Amfiler İçin Gizli Isı Tahliye Arka Izgarası</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: Bio-Fireplace Luxury TV Unit -->
+        <div class="slide" data-product="Şömineli Duvar Ünitesi" data-specs="Entegre Bio-Ethanol Şömine, Taş Kaplama Arka Panel, Isıya Dayanıklı Temperli Cam Koruma">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>[ 15. Görsel Bekleniyor ]</span>
+                    <code>tv_unitesi_somineli.jpg</code>
+                </div>
+                <img src="tv_unitesi_somineli.jpg" alt="Bio-Fireplace Luxury TV Unit" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Bio-Fireplace Luxury
+                    <span>Yaşam Üniteleri (Model 15)</span>
+                </div>
+                <p class="product-desc">
+                    Gerçek ateş sıcaklığı salonunuzda. Entegre edilen dumansız ve kokusuz Bio-Ethanol şömine ünitesi, doğal taş kaplamalı arka fonuyla birleşerek salonunuzda benzersiz bir akustik ve kış konforu yaşatır.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-fire"></i>
+                        <div><strong>Şömine Özelliği:</strong> Kokusuz, Dumansız ve Baca İhtiyacı Olmayan Çevre Dostu Bio-Ethanol Brülör</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div><strong>Termal Güvenlik:</strong> Isı Kalkanlı Seramik Elyaf Yalıtımlı Çelik Hazne & Temperli Cam Siperlik</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-gem"></i>
+                        <div><strong>Arka Duvar:</strong> Doğal Kayrak Taşı Görünümlü Isı İletmeyen Özel Hafifletilmiş Taş Panel</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 4: BANYO & ÖZEL TASARIMLAR (SLIDES 16 - 17)
+             ========================================== -->
+
+        <!-- SLIDE 16: Luxury Bathroom Vanity -->
+        <div class="slide" data-product="Modern Banyo Dolabı" data-specs="Suya Dayanıklı Marin Kontraplak, Mat Lake Boya, Porselen Lavabo Tezgahı, Entegre Buğu Önleyici Ayna">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-sink"></i>
+                    <span>[ 16. Görsel Bekleniyor ]</span>
+                    <code>banyo_dolabi_modern.jpg</code>
+                </div>
+                <img src="banyo_dolabi_modern.jpg" alt="Luxury Bathroom Vanity" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Banyo Dolabı Elite
+                    <span>Banyo Koleksiyonu (Model 16)</span>
+                </div>
+                <p class="product-desc">
+                    Banyonuza beş yıldızlı otel konforu. Tamamen neme ve suya dayanıklı marin kontraplak malzemeden üretilmiş gövdesi, pürüzsüz porselen lavabo tezgahı ve buğu önleyici akıllı LED ayna sistemiyle banyonuza değer katar.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-droplet-slash"></i>
+                        <div><strong>Su Dayanımı:</strong> Şişme ve Çürüme Yapmayan Çift Yüzey Laminasyonlu Marin Kontraplak (Yat Gövde Tipi)</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-soap"></i>
+                        <div><strong>Tezgah Tipi:</strong> Gözeneksiz, Leke ve Bakteri Barındırmayan İtalyan Seramik Porselen Lavabo</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-eye"></i>
+                        <div><strong>Ayna Teknolojisi:</strong> Dokunmatik Isıtmalı Rezistanslı Buğu Önleyici Akıllı Dairesel LED Ayna</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Luxury Entrance Cloakroom (Vestiyer) -->
+        <div class="slide" data-product="Modern Vestiyer & Portmanto Dolabı" data-specs="Gizli Oturma Minderli Panel, Mat Melamin Kapaklar, Çelik Gizli Askı Kolları, Häfele Ray Donanımı">
+            <div class="slide-image-container">
+                <div class="image-placeholder-bg">
+                    <i class="fa-solid fa-door-open"></i>
+                    <span>[ 17. Görsel Bekleniyor ]</span>
+                    <code>vestiyer_portmanto.jpg</code>
+                </div>
+                <img src="vestiyer_portmanto.jpg" alt="Modern Entrance Cloakroom" style="position: absolute; top:0; left:0;" onerror="this.style.display='none';">
+            </div>
+            <div class="slide-text-container">
+                <div class="product-title">
+                    Modern Vestiyer Dolabı
+                    <span>Antre & Hol Grubu (Model 17)</span>
+                </div>
+                <p class="product-desc">
+                    Evinizin ilk izlenimi. Misafirlerinizi karşılayan şık ve fonksiyonel bir hol ünitesi. Yumuşak nubuk oturma minderi detayı, gizli ayakkabılık rafları ve palto askılıkları ile antrenize kusursuz bir mimari düzen kazandırır.
+                </p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <i class="fa-solid fa-chair"></i>
+                        <div><strong>Konfor Alanı:</strong> Entegre Çökme Yapmayan Yüksek Dansiteli Döşemelik Nubuk Oturma Minderi</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                        <div><strong>Ayakkabı Düzeni:</strong> Havalandırma Delikli Eğimli Ahşap Raf Bölmeleri</div>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fa-solid fa-key"></i>
+                        <div><strong>Anahtar Bölmesi:</strong> Çekmeceli ve Günlük Kullanım İçin Küçük Eşya Düzenleyici Gizli Havuz</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FINAL SLIDE: CONTACT -->
+        <div class="slide contact-slide">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Bursa Osmangazi</h2>
+                    <p>Özel ölçü imalatı, kişiye ve mekana özel tasarım çözümleri ve fiyat teklifleri almak için Osmangazi'deki showroom ve üretim tesisimizi ziyaret edebilirsiniz.</p>
+                    <ul class="contact-details-list">
+                        <li>
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <div>
+                                <strong>Adres</strong>
+                                <p style="margin: 5px 0 0 0; color: #ddd; line-height: 1.5;">Hamitler mh akdoğan cd no 43/ 2A<br>Osmangazi / BURSA</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <div>
+                                <strong>Telefon & Destek</strong>
+                                <p style="margin: 5px 0 0 0; color: #ddd;">+90 (535) 553 92 96</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/905355539296?text=Merhaba,%202026%20kataloğunuz%20hakkında%20bilgi%20ve%20teklif%20almak%20istiyorum." target="_blank" class="social-btn btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Destek
+                    </a>
+                    <a href="tel:+905355539296" class="social-btn btn-call">
+                        <i class="fa-solid fa-phone"></i> Hemen Arayın
+                    </a>
+                    <a href="https://maps.google.com/?q=Hamitler+mh+akdogan+cd+no+43+Osmangazi+Bursa" target="_blank" class="social-btn btn-location">
+                        <i class="fa-solid fa-location-arrow"></i> Yol Tarifi Al
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Interactive Navigation Scripts -->
+    <script>
+        const slider = document.getElementById('slider');
+        const pagination = document.getElementById('pagination');
+        const slides = document.querySelectorAll('.slide');
+        let currentIdx = 0;
+        const totalSlides = slides.length;
+
+        // Generate dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            pagination.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentIdx * 100}%)`;
+            
+            // Manage active class for transition effects
+            slides.forEach((slide, idx) => {
+                if (idx === currentIdx) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update dot indicator
+            dots.forEach((dot, index) => {
+                if (index === currentIdx) {
+                    dot.classList.add('active');
+                    // Scroll active dot into view inside the pagination bar
+                    dot.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+
+            // Show or Hide the AI Assistant Button on Cover & Contact slides
+            const aiBtn = document.getElementById('aiBtn');
+            if (currentIdx === 0 || currentIdx === totalSlides - 1) {
+                aiBtn.style.display = 'none';
+            } else {
+                aiBtn.style.display = 'flex';
+            }
+        }
+
+        function moveSlide(dir) {
+            currentIdx += dir;
+            if (currentIdx < 0) currentIdx = 0;
+            if (currentIdx >= totalSlides) currentIdx = totalSlides - 1;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentIdx = index;
+            updateSlider();
+        }
+
+        // Arrow Key Support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                moveSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                moveSlide(-1);
+            }
+        });
+
+        // Touch Swipe Handling for Mobile Devices
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        function handleGesture() {
+            if (touchStartX - touchEndX > 50) {
+                moveSlide(1); // Swipe Left
+            }
+            if (touchEndX - touchStartX > 50) {
+                moveSlide(-1); // Swipe Right
+            }
+        }
+
+        // Initialize display rules
+        updateSlider();
+
+        /* ====================================================
+           ✨ AI ASSISTANT FUNCTIONALITY WITH GEMINI API
+           ==================================================== */
+        const apiKey = ""; // The runtime environment injects this key.
+
+        function toggleAISidebar() {
+            const sidebar = document.getElementById('aiSidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Helper to get active slide product metadata
+        function getActiveProductDetails() {
+            const activeSlide = slides[currentIdx];
+            if (!activeSlide) return null;
+            return {
+                title: activeSlide.getAttribute('data-product') || 'Bilinmeyen Model',
+                specs: activeSlide.getAttribute('data-specs') || 'Standart Özellikler'
+            };
+        }
+
+        function appendMessage(sender, text) {
+            const chatLog = document.getElementById('aiChatLog');
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('ai-msg', sender);
+            msgDiv.innerText = text;
+            chatLog.appendChild(msgDiv);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        function handleInputKey(event) {
+            if (event.key === 'Enter') {
+                submitMessage();
+            }
+        }
+
+        // Calls Gemini API with retry logic and dynamic prompts
+        async function fetchGeminiResponse(userPrompt, systemInstruction) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            const maxRetries = 5;
+            let attempt = 0;
+
+            while (attempt < maxRetries) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Maalesef yanıt oluşturulamadı.";
+                } catch (error) {
+                    attempt++;
+                    if (attempt >= maxRetries) {
+                        throw error;
+                    }
+                    const delay = Math.pow(2, attempt) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function submitMessage() {
+            const input = document.getElementById('aiInput');
+            const promptText = input.value.trim();
+            if (!promptText) return;
+
+            // Clear input and show loading
+            input.value = "";
+            appendMessage('user', promptText);
+
+            const loader = document.getElementById('aiLoader');
+            loader.style.display = 'flex';
+
+            const product = getActiveProductDetails();
+            const systemPrompt = `You are the AI Interior Design Consultant for "Selam Mobilya", a premium furniture manufacturer located in Osmangazi, Bursa, Turkey. 
+            The customer is currently viewing the product: "${product.title}" with specifications: "${product.specs}".
+            Provide premium, polite, and professional design advice, space configuration recommendations, or material customizations.
+            Respond in the user's preferred language (Turkish, Arabic, or English) based on their query. Keep answers rich and helpful.
+            If the customer mentions customization or custom sizing, suggest a structured breakdown and provide clear technical parameters, and remind them that they can directly message on WhatsApp.`;
+
+            try {
+                const aiResult = await fetchGeminiResponse(promptText, systemPrompt);
+                loader.style.display = 'none';
+                appendMessage('assistant', aiResult);
+
+                // Analyze if the response looks like a custom spec order and update the WhatsApp generator link dynamically
+                if (promptText.toLowerCase().includes('ölçü') || promptText.toLowerCase().includes('özelleştir') || promptText.toLowerCase().includes('sipariş') || promptText.toLowerCase().includes('renk')) {
+                    setupWhatsAppButton(product.title, promptText);
+                }
+            } catch (err) {
+                loader.style.display = 'none';
+                appendMessage('assistant', "Bağlantıda bir sorun oluştu. Lütfen tekrar deneyin.");
+            }
+        }
+
+        async function sendQuickPrompt(actionType) {
+            const loader = document.getElementById('aiLoader');
+            loader.style.display = 'flex';
+
+            const product = getActiveProductDetails();
+            let query = "";
+            let systemPrompt = `You are the premium design AI for Selam Mobilya. Under slide info: ${product.title} (${product.specs}).`;
+
+            if (actionType === 'Tasarım Önerisi') {
+                query = `${product.title} için evde hangi duvar renklerini, parke tonlarını ve aydınlatma tiplerini kullanmalıyım? Şık bir kombin önerisi verir misin?`;
+                appendMessage('user', "✨ Tasarım Önerisi Al");
+            } else if (actionType === 'Odama Uygunluk') {
+                query = `${product.title} modeli standart ölçüleri hakkında bilgi verip, küçük veya orta büyüklükte bir odaya nasıl konumlandırılması gerektiğini açıklar mısın?`;
+                appendMessage('user', "✨ Odama Uygunluk Analizi");
+            } else if (actionType === 'Özel Sipariş Detaylandır') {
+                query = `${product.title} modelini özel ölçüde sipariş etmek istiyorum. Hangi özelleştirme seçenekleri mevcut? Lütfen bana teknik bir talep şablonu oluştur.`;
+                appendMessage('user', "✨ Özel Sipariş Seçenekleri");
+            }
+
+            try {
+                const aiResult = await fetchGeminiResponse(query, systemPrompt);
+                loader.style.display = 'none';
+                appendMessage('assistant', aiResult);
+
+                if (actionType === 'Özel Sipariş Detaylandır') {
+                    setupWhatsAppButton(product.title, "Özel Ölçü Tasarım Talebi");
+                }
+            } catch (err) {
+                loader.style.display = 'none';
+                appendMessage('assistant', "Sistem yanıt veremedi. Lütfen tekrar deneyin.");
+            }
+        }
+
+        // Dynamically creates custom-filled WhatsApp API url based on AI interactions
+        function setupWhatsAppButton(productName, userQuery) {
+            const btn = document.getElementById('aiWhatsAppBtn');
+            const text = `Merhaba Selam Mobilya Bursa. Kataloğunuzdaki "${productName}" modeli için yapay zekâ asistanınız ile özel bir sipariş tasarladım. Detaylar: ${userQuery}. Detayları görüşmek istiyorum.`;
+            btn.href = `https://wa.me/905355539296?text=${encodeURIComponent(text)}`;
+            btn.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
